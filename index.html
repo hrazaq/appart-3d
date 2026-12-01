@@ -84,12 +84,12 @@ nav button.walk{background:var(--brass);color:#fff;border-color:transparent}
     <div class="toggles">
       <button class="tg" id="tWalls" aria-pressed="false">Murs bas</button>
       <button class="tg" id="tTv" aria-pressed="false">Tourner la TV</button>
-      <button class="tg" id="tLabels" aria-pressed="true">Noms</button>
-      <button class="tg" id="tInfo" aria-pressed="true">Détails</button>
+      <button class="tg" id="tLabels" aria-pressed="false">Noms</button>
+      <button class="tg" id="tInfo" aria-pressed="false">Détails</button>
     </div>
   </header>
   <footer>
-    <div id="info"><h2 id="infoT"></h2><p id="infoP"></p></div>
+    <div id="info" hidden><h2 id="infoT"></h2><p id="infoP"></p></div>
     <nav id="views" aria-label="Vues"></nav>
     <div class="hint">Glisser pour tourner · molette ou pincer pour zoomer · clic droit ou deux doigts pour déplacer</div>
   </footer>
@@ -1680,7 +1680,7 @@ const LABELS = [
   ['SDB parentale · 140×229',389,30,110,1],['SDB · 150×259',545,30,150,1],
   ['Hall',470,30,322,1],['Bureau · 290×331',265,30,600]
 ].map(a=>{ const el = document.createElement('div'); el.className = 'lbl' + (a[4] ? ' small' : ''); el.textContent = a[0]; labelsEl.appendChild(el); return {el, v:new THREE.Vector3(a[1],a[2],a[3])}; });
-let showLabels = true;
+let showLabels = false;
 const tmp = new THREE.Vector3();
 function placeLabels(){
   const w = host.clientWidth, h = host.clientHeight;
